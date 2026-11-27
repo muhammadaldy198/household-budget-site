@@ -15,7 +15,7 @@ export function donut(slices, total, size) {
     a0 = a1;
   });
   const legend = slices.map((s, i) => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:2px 0"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${COLORS[i % COLORS.length]};margin-right:6px"></i>${s.name}</span><b>${money(s.spent)}</b></div>`).join("");
-  return `<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><svg width="${size}" height="${size}" viewBox="0 0 220 220" role="img" aria-label="Donut chart of spending by category, total ${money(total)}">${parts}<text x="110" y="104" text-anchor="middle" font-size="21" font-weight="700" fill="#16233a" font-family="Georgia,serif">${money(total)}</text><text x="110" y="124" text-anchor="middle" font-size="11" fill="#5a6b80">spent in November</text></svg><div style="flex:1;min-width:180px">${legend}</div></div>`;
+  return `<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><svg width="${size}" height="${size}" viewBox="0 0 220 220" role="img" aria-label="Donut chart of spending by category, total ${money(total)}">${parts}<text x="110" y="104" text-anchor="middle" font-size="21" font-weight="700" fill="#16233a" font-family="Georgia,serif">${money(total)}</text><text x="110" y="124" text-anchor="middle" font-size="11" fill="#5a6b80">spent in November</text></svg><div style="flex:1;min-width:200px;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-content:start">${legend}</div></div>`;
 }
 export function hbars(rows, maxVal) {
   return rows.map(r => {
@@ -32,8 +32,8 @@ export function paceLine(points) {
   const Y = v => PT + (1 - v / maxY) * (H - PT - PB);
   const line = pts => pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(" ");
   const grid = [0, 1000, 2000, 3000, 4000].map(v => `<line x1="${PL}" y1="${Y(v)}" x2="${W - PR}" y2="${Y(v)}" stroke="#e3e9ef"/><text x="${PL - 5}" y="${Y(v) + 4}" text-anchor="end" font-size="10" fill="#5a6b80">$${v.toLocaleString()}</text>`).join("");
-  const days = [1, 10, 20, 30].map(d => `<text x="${X(d)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#5a6b80">Nov ${d}</text>`).join("");
-  return `<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spending pace line: actual spending versus the even pace to $4,000">${grid}<path d="${line(points.map(p => [p[0], p[2]]))}" fill="none" stroke="#c9d3de" stroke-width="2" stroke-dasharray="5 4"/><path d="${line(points.map(p => [p[0], p[1]]))}" fill="none" stroke="#e4572e" stroke-width="2.5"/>${days}<text x="${X(27)}" y="${Y(3734) - 8}" text-anchor="end" font-size="11" font-weight="700" fill="#e4572e">Actual $3,734</text><text x="${X(27)}" y="${Y(3600) + 16}" text-anchor="end" font-size="11" fill="#5a6b80">Even pace $3,600</text></svg>`;
+  const days = [1, 10, 20, 30].map(d => `<text x="${X(d)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#5a6b80">Nov ${d}</text>`).join("");
+  return `<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Spending pace line: actual spending versus the even pace to $4,000">${grid}<path d="${line(points.map(p => [p[0], p[2]]))}" fill="none" stroke="#c9d3de" stroke-width="2" stroke-dasharray="5 4"/><path d="${line(points.map(p => [p[0], p[1]]))}" fill="none" stroke="#e4572e" stroke-width="2.5"/>${days}<text x="${X(27)}" y="${Y(3734) - 8}" text-anchor="end" font-size="13" font-weight="700" fill="#e4572e">Actual $3,734</text><text x="${X(27)}" y="${Y(3600) + 18}" text-anchor="end" font-size="13" fill="#5a6b80">Even pace $3,600</text></svg>`;
 }
 export function cashLine(rows) {
   const W = 560, H = 180, PL = 44, PB = 22, PT = 14, PR = 10;

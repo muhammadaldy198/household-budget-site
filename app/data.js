@@ -17,7 +17,7 @@ export const CATEGORIES = [
   { name: "Rent", bucket: "needs", budget: 1120, spent: 1120, note: "Maple Court, paid 1 Nov" },
   { name: "Groceries", bucket: "needs", budget: 400, spent: 342, note: "$58 left · 86% used" },
   { name: "Utilities", bucket: "needs", budget: 200, spent: 186, note: "Electric $96 · Water $38 · Internet $52" },
-  { name: "Transport", bucket: "needs", budget: 180, spent: 164, note: "Fuel $140 · Bus $24" },
+  { name: "Transport", bucket: "needs", budget: 180, spent: 164, note: "Fuel $140.10 · Bus $23.90" },
   { name: "Phone", bucket: "needs", budget: 60, spent: 60, note: "MobileOne, 2 lines" },
   { name: "Debt minimum", bucket: "needs", budget: 40, spent: 40, note: "Card minimum, paid 18 Nov" },
   { name: "Dining out", bucket: "wants", budget: 300, spent: 247, note: "$53 left · 82% used" },
@@ -28,7 +28,7 @@ export const CATEGORIES = [
   { name: "Streaming", bucket: "wants", budget: 60, spent: 58, note: "StreamFlix $15 · TuneWave $11 · FitApp $12 · Cloud $20" }
 ];
 // Donut = 12 categories (2,934) + Savings transfers (800) = 3,734 = total spent.
-export const DONUT_EXTRA = { name: "Savings transfers", spent: 800 };
+export const DONUT_EXTRA = { name: "Savings", spent: 800 };
 // 38 ledger rows. Category sums reconcile exactly with the Budget page.
 export const TXNS = [
   ["2026-11-27", "GreenMart", "Groceries", -86.40], ["2026-11-26", "FuelStop", "Transport", -42.10],
@@ -65,7 +65,7 @@ export const BILLS = [
 // 4 goals. Emergency: 6,000 − 3,850 = 2,150 left; 2,150 ÷ 300/mo = 7.2 mo → Jul 2027.
 // Holiday: 560 ÷ 100 = 5.6 mo → May 2027. Retirement: 300 left, 1 mo → Dec 2026.
 export const GOALS = [
-  { name: "Emergency fund", have: 3850, target: 6000, perMonth: 300, eta: "Jul 2027", note: "3 months of needs ($2,000/mo)" },
+  { name: "Emergency fund", have: 3850, target: 6000, perMonth: 300, eta: "Jul 2027", due: "Jun 2027", note: "3 months of needs ($2,000/mo)" },
   { name: "Family holiday", have: 1240, target: 1800, perMonth: 100, eta: "May 2027", note: "Lakeview Lodge, July 2027" },
   { name: "New car down payment", have: 1100, target: 5000, perMonth: 100, eta: "Feb 2030", note: "$3,900 to go" },
   { name: "Retirement 2026", have: 3300, target: 3600, perMonth: 300, eta: "Dec 2026", note: "$300/mo × 11 months = $3,300" }

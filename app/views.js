@@ -55,6 +55,18 @@ function quickAdd(S) {
   const opts = S.cats.map(c => `<option>${c.name}</option>`).join("");
   return `<section class="panel"><h2>Quick add spending</h2><form class="inline" id="quick-add"><label>Where?<input name="where" required placeholder="GreenMart" size="12"></label><label>Amount $<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00" style="width:90px"></label><label>Category<select name="category">${opts}</select></label><button class="btn" type="submit">Add</button></form><p class="note" id="quick-add-msg">Adds a row to the ledger and updates every total.</p></section>`;
 }
+function weekPanel(S) {
+  const over = S.cats.find(c => c.spent > c.budget);
+  const coverBtn = !over ? "" : S.covered ? `<span class="pill paid">Covered — Clothing has $13 left</span>` : `<button class="btn small" data-cover="1">Cover ${money(over.spent - over.budget)} from Clothing</button>`;
+  const fund = GOALS[0];
+  const fundPct = Math.round(fund.have / fund.target * 100);
+  const netPaid = S.paid.has("Internet");
+  return `<section class="panel"><h2>This week — 3 things to do</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+  <div><b>Fix the $18 overrun</b><div class="legend">Entertainment is ${money(18)} over its plan — Clothing still has ${money(31)} left to cover it.</div><p style="margin:8px 0 0">${coverBtn}</p></div>
+  <div><b>Pay Internet before 3 Dec</b><div class="legend">Internet ${money(52)} is due in 6 days — mark it paid the moment it clears.</div><p style="margin:8px 0 0">${netPaid ? `<span class="pill paid">Paid</span>` : `<button class="btn small ghost" data-pay="Internet">Mark paid</button>`}</p></div>
+  <div><b>Keep the emergency fund growing</b><div class="legend">${money(fund.have)} of ${money(fund.target)} saved (${fundPct}%) · ${money(fund.perMonth)}/mo → done ${fund.eta}.</div><p style="margin:8px 0 0"><a class="btn small ghost" href="#/goals">See all goals</a></p></div>
+  </div></section>`;
+}
 export function dashboard(S) {
   const donutSlices = [...S.cats.map(c => ({ name: c.name, spent: c.spent })), { name: DONUT_EXTRA.name, spent: DONUT_EXTRA.spent }];
   const over = S.cats.find(c => c.spent > c.budget);
@@ -62,7 +74,8 @@ export function dashboard(S) {
   return `${hero(S)}${statCards(S)}
   <div class="grid"><section class="panel"><h2>Where the money went — ${money(S.totals.spent)} spent</h2><p class="note">12 categories + savings transfers. Slices add up to the Spent card exactly.</p>${donut(donutSlices, S.totals.spent, 170)}</section>
   <section class="panel"><h2>Budget vs actual · 12 categories</h2><p class="note">Teal = needs, amber = wants, red = over. One category over: Entertainment +$18.${coverBtn}</p>${hbars(S.cats)}</section></div>
-  <div class="grid3"><section class="panel"><h2>Latest transactions</h2>${txnTable(S, 5)}<p style="margin:10px 0 0"><a class="btn ghost small" href="#/transactions">All ${S.txns.length} transactions</a></p></section><div>${quickAdd(S)}<div style="height:12px"></div>${goalsPanel(S, 2)}</div><section class="panel"><h2>Spending pace — $134 ahead</h2><p class="note">Actual vs the even pace to ${money(4000)}. Rent lands on the 1st, so the line runs ahead early.</p>${paceLine(PACE)}</section></div>
+  ${weekPanel(S)}
+  <div class="grid3"><section class="panel"><h2>Latest transactions</h2>${txnTable(S, 5)}<p style="margin:10px 0 0"><a class="btn ghost small" href="#/transactions">All ${S.txns.length} transactions</a></p></section><div>${quickAdd(S)}<div style="height:12px"></div><section class="panel"><h2>Spending pace — $134 ahead</h2><p class="note">Actual vs the even pace to ${money(4000)}. Rent lands on the 1st, so the line runs ahead early.</p>${paceLine(PACE)}</section></div>${goalsPanel(S, 2)}</div>
   <div class="grid">${overPanel(S)}${billsPanel(S, 4)}</div>`;
 }
 export function budgetView(S) {
